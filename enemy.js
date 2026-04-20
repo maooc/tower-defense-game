@@ -17,6 +17,8 @@ class Enemy {
         this.reward = this.calculateReward();
         this.counted = false;
         this.stuckTimer = 0;
+        this.lastX = this.x;
+        this.lastY = this.y;
     }
     
     setStats() {
@@ -97,10 +99,31 @@ class Enemy {
                 const ratio = moveDistance / dist;
                 this.x += dx * ratio;
                 this.y += dy * ratio;
-                this.stuckTimer = 0;
             }
         } else {
             this.reachedEnd = true;
+        }
+        
+        const moveThreshold = 0.1;
+        const actualMoveDist = Utils.distance(this.x, this.y, this.lastX, this.lastY);
+        
+        if (actualMoveDist > moveThreshold) {
+            this.stuckTimer = 0;
+            this.lastX = this.x;
+            this.lastY = this.y;
+        } else {
+            this.stuckTimer += deltaTime;
+        }
+        
+        if (this.stuckTimer > 2) {
+            this.pathIndex++;
+            if (this.pathIndex < this.path.length) {
+                this.x = this.path[this.pathIndex].x;
+                this.y = this.path[this.pathIndex].y;
+                this.lastX = this.x;
+                this.lastY = this.y;
+            }
+            this.stuckTimer = 0;
         }
     }
     

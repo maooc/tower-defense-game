@@ -8,6 +8,7 @@ class WaveManager {
         this.waveInProgress = false;
         this.enemiesSpawned = 0;
         this.totalEnemiesInWave = 0;
+        this.enemiesCompleted = 0;
         
         this.waveConfigs = this.generateWaveConfigs();
     }
@@ -60,6 +61,7 @@ class WaveManager {
         this.currentWave++;
         this.waveInProgress = true;
         this.enemiesSpawned = 0;
+        this.enemiesCompleted = 0;
         this.spawnQueue = [];
         
         const config = this.waveConfigs[Math.min(this.currentWave - 1, this.waveConfigs.length - 1)];
@@ -108,12 +110,15 @@ class WaveManager {
     
     removeDeadEnemies() {
         const deadEnemies = this.enemies.filter(e => e.isDead);
+        this.enemiesCompleted += deadEnemies.length;
         this.enemies = this.enemies.filter(e => !e.isDead);
         return deadEnemies;
     }
     
     getEnemiesReachedEnd() {
-        return this.enemies.filter(e => e.reachedEnd && !e.counted);
+        const reached = this.enemies.filter(e => e.reachedEnd && !e.counted);
+        this.enemiesCompleted += reached.length;
+        return reached;
     }
     
     markEnemiesCounted() {
@@ -128,8 +133,7 @@ class WaveManager {
     
     getWaveProgress() {
         if (this.totalEnemiesInWave === 0) return 0;
-        const defeated = this.enemies.filter(e => e.isDead).length;
-        return defeated / this.totalEnemiesInWave;
+        return this.enemiesCompleted / this.totalEnemiesInWave;
     }
     
     reset() {
@@ -140,5 +144,6 @@ class WaveManager {
         this.waveInProgress = false;
         this.enemiesSpawned = 0;
         this.totalEnemiesInWave = 0;
+        this.enemiesCompleted = 0;
     }
 }
