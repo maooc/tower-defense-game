@@ -85,7 +85,7 @@ class Enemy {
             
             const moveDistance = this.speed * deltaTime;
             
-            if (dist <= moveDistance) {
+            if (dist < 0.1 || dist <= moveDistance) {
                 this.x = target.x;
                 this.y = target.y;
                 this.pathIndex++;
@@ -97,7 +97,6 @@ class Enemy {
                 const ratio = moveDistance / dist;
                 this.x += dx * ratio;
                 this.y += dy * ratio;
-                this.stuckTimer = 0;
             }
         } else {
             this.reachedEnd = true;

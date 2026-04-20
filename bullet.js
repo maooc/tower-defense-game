@@ -109,13 +109,11 @@ class Bullet {
     }
     
     splashDamage(enemies) {
-        if (!this.target) return;
-        
-        const explosionX = this.targetX;
-        const explosionY = this.targetY;
+        const explosionX = this.x;
+        const explosionY = this.y;
         
         for (const enemy of enemies) {
-            if (enemy.isDead) continue;
+            if (enemy.isDead || enemy.reachedEnd) continue;
             
             const dist = Utils.distance(explosionX, explosionY, enemy.x, enemy.y);
             
