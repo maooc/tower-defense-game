@@ -52,6 +52,9 @@ class Bullet {
         const dist = Math.sqrt(dx * dx + dy * dy);
         
         if (dist < this.speed * deltaTime + 5) {
+            this.x = this.targetX;
+            this.y = this.targetY;
+            
             if (this.target && !this.target.isDead) {
                 this.hit(enemies);
             } else {
@@ -109,10 +112,8 @@ class Bullet {
     }
     
     splashDamage(enemies) {
-        if (!this.target) return;
-        
-        const explosionX = this.targetX;
-        const explosionY = this.targetY;
+        const explosionX = this.x;
+        const explosionY = this.y;
         
         for (const enemy of enemies) {
             if (enemy.isDead) continue;
@@ -127,6 +128,10 @@ class Bullet {
                     damageMultiplier = 1 - (dist / this.splashRadius) * 0.5;
                 }
                 enemy.takeDamage(this.damage * damageMultiplier);
+                
+                if (this.slowEffect > 0) {
+                    enemy.applySlow(this.slowEffect, this.slowDuration);
+                }
             }
         }
     }
