@@ -71,21 +71,15 @@ class Tower {
         let bestScore = -Infinity;
         
         for (const enemy of enemies) {
-            if (enemy.reachedEnd) continue;
+            if (enemy.isDead || enemy.reachedEnd) continue;
             
             const dist = Utils.distance(this.x, this.y, enemy.x, enemy.y);
             
             if (dist > this.range) continue;
             
-            const distToEnd = this.gameMap.path.length - enemy.pathIndex;
             const healthRatio = enemy.currentHealth / enemy.maxHealth;
             
-            let score;
-            if (enemy.isDead) {
-                score = 1000 + distToEnd * 10;
-            } else {
-                score = distToEnd * 10 - dist * 0.5 + healthRatio * 50;
-            }
+            const score = enemy.pathIndex * 10 - dist * 0.5 + healthRatio * 30;
             
             if (score > bestScore) {
                 bestScore = score;
