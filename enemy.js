@@ -77,30 +77,30 @@ class Enemy {
             }
         }
         
-        if (this.pathIndex < this.path.length - 1) {
+        let remainingDistance = this.speed * deltaTime;
+        
+        while (remainingDistance > 0 && this.pathIndex < this.path.length - 1) {
             const target = this.path[this.pathIndex + 1];
             const dx = target.x - this.x;
             const dy = target.y - this.y;
             const dist = Math.sqrt(dx * dx + dy * dy);
             
-            const moveDistance = this.speed * deltaTime;
-            
-            if (dist <= moveDistance) {
+            if (dist <= remainingDistance) {
                 this.x = target.x;
                 this.y = target.y;
                 this.pathIndex++;
+                remainingDistance -= dist;
                 
                 if (this.pathIndex >= this.path.length - 1) {
                     this.reachedEnd = true;
+                    break;
                 }
             } else {
-                const ratio = moveDistance / dist;
+                const ratio = remainingDistance / dist;
                 this.x += dx * ratio;
                 this.y += dy * ratio;
-                this.stuckTimer = 0;
+                remainingDistance = 0;
             }
-        } else {
-            this.reachedEnd = true;
         }
     }
     

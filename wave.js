@@ -128,8 +128,10 @@ class WaveManager {
     
     getWaveProgress() {
         if (this.totalEnemiesInWave === 0) return 0;
-        const defeated = this.enemies.filter(e => e.isDead).length;
-        return defeated / this.totalEnemiesInWave;
+        const activeEnemies = this.enemies.filter(e => !e.isDead && !e.reachedEnd).length;
+        const remaining = this.spawnQueue.length;
+        const processed = this.totalEnemiesInWave - activeEnemies - remaining;
+        return processed / this.totalEnemiesInWave;
     }
     
     reset() {
